@@ -1,6 +1,6 @@
 # Onurix API - Postman Collection
 
-[![Postman](https://img.shields.io/badge/Postman-FF6C37?style=flat&logo=postman&logoColor=white)](https://www.postman.com/)
+[![Import into Postman](https://img.shields.io/badge/Postman-Import_collection-FF6C37?style=flat&logo=postman&logoColor=white)](#-installation)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
 ![Onurix Logo](https://cdn.onurix.com/web/assets/img/logo50.png)
@@ -46,48 +46,37 @@ This Postman collection includes all major Onurix API endpoints:
 
 ## 📥 Installation
 
-### Method 1: Import from File
+### Method 1: Import from a link (recommended)
 
-1. Download the collection file: `Onurix-API.postman_collection.json`
-2. Open Postman
-3. Click **Import** button (top left)
-4. Drag and drop the JSON file or click **Upload Files**
-5. Click **Import**
+No download needed, and you always get the latest version of the collection.
 
-### Method 2: Import from GitHub
-
-1. Open Postman
-2. Click **Import** button
-3. Select **Link** tab
-4. Paste the raw GitHub URL of the collection file:
+1. Open Postman (Desktop App or [web](https://web.postman.co/))
+2. Click **Import** (top left)
+3. Paste this URL in the input field:
    ```
    https://raw.githubusercontent.com/onurixlatam/postman/main/Onurix-API.postman_collection.json
    ```
-5. Click **Continue** and then **Import**
+4. Click **Import**
+
+### Method 2: Import from a file
+
+1. Download the collection file: [`Onurix-API.postman_collection.json`](https://raw.githubusercontent.com/onurixlatam/postman/main/Onurix-API.postman_collection.json) (right click → *Save link as*)
+2. Open Postman
+3. Click **Import** (top left)
+4. Drag and drop the JSON file or click **Upload Files**
+5. Click **Import**
 
 ## ⚙️ Configuration
 
-After importing the collection, you need to configure your API credentials:
+After importing the collection, store your API credentials in the **Postman Vault**:
 
-### Option 1: Using Environment Variables (Recommended)
+1. In Postman, click **Vault** in the footer (bottom right corner).
+2. Click **Add secret** and create these two secrets:
+   - `onurix_client_id` = Your Client ID from the Onurix panel
+   - `onurix_key` = Your API Key from the Onurix panel
+3. Every request in the collection reads them as `{{vault:onurix_client_id}}` and `{{vault:onurix_key}}`.
 
-1. In Postman, click on **Environments** (left sidebar)
-2. Click **Create Environment** (or use an existing one)
-3. Add the following variables:
-   - `client` = Your Client ID from Onurix panel
-   - `key` = Your API Key from Onurix panel
-4. Click **Save**
-5. Select the environment from the dropdown in the top-right corner
-
-### Option 2: Using Collection Variables
-
-1. Right-click on the **Onurix API** collection
-2. Select **Edit**
-3. Go to the **Variables** tab
-4. Update the values for:
-   - `client` = Your Client ID
-   - `key` = Your API Key
-5. Click **Save**
+> Secrets in the Postman Vault are stored encrypted on your computer and are never synced to the Postman cloud or shared with your team.
 
 ## 📂 Collection Structure
 
@@ -183,7 +172,7 @@ Please visit the official documentation: [https://docs.onurix.com/](https://docs
 ## 🔐 Security Notes
 
 - **Never commit your API credentials** to version control
-- Store your `client` and `key` values in Postman environments
+- Store your credentials in the Postman Vault (`onurix_client_id` and `onurix_key`), never in collection or environment variables that you export or share
 - Use environment-specific credentials (development, staging, production)
 - Rotate your API keys periodically from the Onurix panel
 

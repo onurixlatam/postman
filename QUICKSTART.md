@@ -6,34 +6,22 @@ Get started with the Onurix API Postman Collection in 5 minutes!
 
 1. Open Postman
 2. Click **Import** (top left corner)
-3. Select the `Onurix-API.postman_collection.json` file
-4. Click **Import**
+3. Paste this URL and click **Import**:
+   ```
+   https://raw.githubusercontent.com/onurixlatam/postman/main/Onurix-API.postman_collection.json
+   ```
 
-## Step 2: Import the Environment (Optional)
+## Step 2: Configure Your Credentials
 
-1. Click **Import** again
-2. Select the `Onurix-API.postman_environment.json` file
-3. Click **Import**
+1. In Postman, click **Vault** in the footer (bottom right corner).
+2. Click **Add secret** and create these two secrets:
+   - `onurix_client_id` = Your Client ID from the Onurix panel
+   - `onurix_key` = Your API Key from the Onurix panel
+3. Every request in the collection reads them as `{{vault:onurix_client_id}}` and `{{vault:onurix_key}}`.
 
-## Step 3: Configure Your Credentials
+> Secrets in the Postman Vault are stored encrypted on your computer and are never synced to the Postman cloud or shared with your team.
 
-### If you imported the environment:
-1. Click on **Environments** in the left sidebar
-2. Select **Onurix API Environment**
-3. Update these values:
-   - `client`: Your Client ID from Onurix panel
-   - `key`: Your API Key from Onurix panel
-4. Click **Save**
-5. Select the environment from the dropdown (top right)
-
-### If you didn't import the environment:
-1. Right-click on **Onurix API** collection
-2. Select **Edit**
-3. Go to **Variables** tab
-4. Update the `client` and `key` values
-5. Click **Save**
-
-## Step 4: Test Your First Request
+## Step 3: Test Your First Request
 
 Let's check your account balance:
 
@@ -43,7 +31,7 @@ Let's check your account balance:
 4. Click **Send** button
 5. You should see your credit balance in the response!
 
-## Step 5: Send Your First SMS
+## Step 4: Send Your First SMS
 
 1. Open the **SMS** folder
 2. Click on **Send SMS**
@@ -78,7 +66,7 @@ Always use international format (country code + number, no + sign).
 ## Troubleshooting
 
 ### Issue: "Unauthorized" error
-**Solution**: Check that your `client` and `key` variables are correctly set with valid credentials.
+**Solution**: Check that the vault secrets `onurix_client_id` and `onurix_key` exist, have valid credentials,. Also confirm that your IP is registered in the Onurix panel (**Seguridad API**).
 
 ### Issue: "Invalid phone number" error
 **Solution**: Ensure phone numbers are in international format without the + sign (e.g., 573001234567).
