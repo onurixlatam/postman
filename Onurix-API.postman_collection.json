@@ -1,7 +1,7 @@
 {
   "info": {
-    "name": "Onurix API - V0.1.3",
-    "description": "📅 **Fecha de creación:** 19/agosto/2026\n\n📌 **Versión:** 0.1.4\n\n🔗 **Consulta la última versión aquí:** [Documentación de Onurix](https://docs.onurix.com/).\n\n---\n\nCon esta colección de métodos, podrás probar de manera fácil y rápida los distintos servicios que ofrece la plataforma de Onurix.com, incluyendo:\n\n✅ **Envío de notificaciones** mediante SMS\n\n✅ **Envío de notificaciones** mediante Llamadas\n\n✅ **Envío de notificaciones mediante WhatsApp**\n\n✅ **Gestión de cuenta**\n\n✅ **Gestión de grupos y contactos**\n\n✅ **Autenticación 2FA**\n\n✅ **Administración de URLs cortas**\n\n⚠ **Requisitos previos:**  \nPara utilizar esta colección, es necesario que:\n\n- La IP del servidor desde donde se ejecutará el script esté previamente autorizada.\n    \n- Se envíen en cada petición las credenciales obligatorias: **API Key** y **Client Code**.\n    \n\nEsta colección te permitirá integrar y probar los servicios de Onurix de manera eficiente y segura.",
+    "name": "Onurix API - V0.1.5",
+    "description": "📅 **Fecha de creación:** 22/diciembre/2026\n\n📌 **Versión:** 0.1.5\n\n🔗 **Consulta la última versión aquí:** [Documentación de Onurix](https://docs.onurix.com/).\n\n---\n\nCon esta colección de métodos, podrás probar de manera fácil y rápida los distintos servicios que ofrece la plataforma de Onurix.com, incluyendo:\n\n✅ **Envío de notificaciones** mediante SMS\n\n✅ **Envío de notificaciones** mediante Llamadas\n\n✅ **Envío de notificaciones mediante WhatsApp**\n\n✅ **Gestión de cuenta**\n\n✅ **Gestión de grupos y contactos**\n\n✅ **Autenticación 2FA**\n\n✅ **Administración de URLs cortas**\n\n⚠ **Requisitos previos:**  \nPara utilizar esta colección, es necesario que:\n\n- La IP del servidor desde donde se ejecutará el script esté previamente autorizada.\n    \n- Se envíen en cada petición las credenciales obligatorias: **API Key** y **Client Code**.\n    \n\nEsta colección te permitirá integrar y probar los servicios de Onurix de manera eficiente y segura.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -162,7 +162,7 @@
                   "value": "{{phone}}",
                   "disabled": false,
                   "type": "default",
-                  "description": "Numero(s) de telefonos separados por comas. Ej “573150123456” ó “573150123456,573150012345”"
+                  "description": "Numero de telefono. Ej “573150123456”"
                 },
                 {
                   "key": "app-name",
@@ -203,7 +203,7 @@
             "auth": {
               "type": "noauth"
             },
-            "description": "Permite realizar una **llamada de voz automática** a uno o varios destinatarios.  \nPuedes enviar un **mensaje de texto convertido a voz (TTS)** o reproducir un **audio previamente cargado** en la plataforma Onurix.  \n\nTambién es posible realizar envíos masivos seleccionando un **grupo de contactos** configurado en tu cuenta.\n",
+            "description": "Permite realizar una **llamada de voz automática** a uno o varios destinatarios.  \nPuedes enviar un **mensaje de texto convertido a voz (TTS)** o reproducir un **audio previamente cargado** en la plataforma Onurix.  \n\nTambién es posible realizar envíos masivos seleccionando un **grupo de contactos** configurado en tu cuenta.\n\n**is-transactional** (opcional): `1` (por defecto) para llamadas transaccionales; `0` para llamadas comerciales (publicidad, promociones). Con `0`, los números inscritos en el Registro de Números Excluidos (RNE) que no aceptan llamadas se rechazan con el error `1010`.",
             "url": {
               "raw": "https://www.onurix.com/api/v1/call/send",
               "protocol": "https",
@@ -250,7 +250,7 @@
                   "value": "Mariana",
                   "disabled": false,
                   "type": "default",
-                  "description": "Voice to use (e.g., Mariana, Penelope)"
+                  "description": "Voz a usar en la llamada: Mariana, Penelope, Conchita, Mia, Lucia, Enrique, Miguel. Requerido si no se usa audio-code"
                 },
                 {
                   "key": "message",
@@ -264,7 +264,7 @@
                   "value": "",
                   "disabled": true,
                   "type": "default",
-                  "description": "Optional: Numero de intentos de la llamada, maximo 3"
+                  "description": "Optional: Numero de intentos de la llamada, de 1 a 3. Por defecto 1"
                 },
                 {
                   "key": "leave-voicemail",
@@ -285,7 +285,14 @@
                   "value": "",
                   "disabled": true,
                   "type": "default",
-                  "description": "Optional: ID de grupos seperados por comas. Ej \"1,2,3\". No se permite el uso de este parámetro junto con \"phone\"."
+                  "description": "Optional: ID de grupos separados por comas. Ej \"1,2,3\""
+                },
+                {
+                  "key": "is-transactional",
+                  "value": "1",
+                  "disabled": true,
+                  "type": "default",
+                  "description": "Optional: 1 (por defecto) llamada transaccional; 0 llamada comercial (publicidad, promociones). Con 0, los numeros inscritos en el Registro de Numeros Excluidos (RNE) que no aceptan llamadas se rechazan con el error 1010."
                 }
               ]
             }
@@ -355,7 +362,7 @@
                   "value": "{{phone}}",
                   "disabled": false,
                   "type": "default",
-                  "description": "Numero(s) de telefonos separados por comas. Ej “573150123456” ó “573150123456,573150012345”"
+                  "description": "Numero de telefono. Ej “573150123456”"
                 },
                 {
                   "key": "app-name",
@@ -366,10 +373,10 @@
                 },
                 {
                   "key": "retries",
-                  "value": "0",
+                  "value": "1",
                   "disabled": true,
                   "type": "default",
-                  "description": "Optional: Numero de intentos de la llamada, maximo 3"
+                  "description": "Optional: Numero de intentos de la llamada, de 1 a 3. Por defecto 1"
                 }
               ]
             }
@@ -388,9 +395,9 @@
             "auth": {
               "type": "noauth"
             },
-            "description": "Esta petición permite enviar documentos a través de notificaciones de WhatsApp, mediante una **plantilla previamente aprobada en Meta**, utilizando la plataforma de **Onurix**.\n\nPuedes personalizar el contenido del mensaje a través de las secciones `header`, `body` y `button`, de acuerdo con las variables definidas en la plantilla. También puedes elegir si deseas enviar el mensaje a uno o varios números telefónicos o a un grupo previamente creado en Onurix (pero **no ambos al mismo tiempo**).\n\n#### 🔧 Parámetros importantes:\n\n- `phones`: Lista de números separados por coma. Deben incluir el indicativo del país si se requiere.\n    \n- `groups`: Identificador(es) de grupo(s) creado(s) en Onurix (alternativo a `phones`).\n    \n- `header`, `body`, `button`: Secciones que corresponden a las variables de la plantilla de WhatsApp en Meta.\n    \n- `clientId`:Identificador único del cliente que realiza la solicitud.\n    \n- `keyId`:Clave de acceso que valida la autenticidad de la solicitud.\n    \n- `template`: El nombre o ID de la plantilla que se utilizará para el mensaje.",
+            "description": "Esta petición permite enviar documentos a través de notificaciones de WhatsApp, mediante una **plantilla previamente aprobada en Meta**, utilizando la plataforma de **Onurix**.\n\nPuedes personalizar el contenido del mensaje a través de las secciones `header`, `body` y `button`, de acuerdo con las variables definidas en la plantilla. También puedes elegir si deseas enviar el mensaje a uno o varios números telefónicos o a un grupo previamente creado en Onurix (pero **no ambos al mismo tiempo**).\n\n#### 🔧 Parámetros importantes:\n\n- `phones`: Lista de números separados por coma. Deben incluir el indicativo del país si se requiere.\n    \n- `groups`: Identificador(es) de grupo(s) creado(s) en Onurix (alternativo a `phones`).\n    \n- `header`, `body`, `button`: Secciones que corresponden a las variables de la plantilla de WhatsApp en Meta.\n    \n- `client`: Identificador único del cliente que realiza la solicitud.\n    \n- `key`: Clave de acceso que valida la autenticidad de la solicitud.\n    \n- `template-id`: Id de la plantilla generado por META.\n    \n- `phone-sender-id`: Identificador del número telefónico registrado en Meta que se utilizará para el envío.\n\nLas plantillas de categoría MARKETING son comerciales: los números inscritos en el Registro de Números Excluidos (RNE) que no aceptan aplicaciones de mensajería se rechazan con el error `1010`.",
             "url": {
-              "raw": "https://www.onurix.com/api/v1/whatsapp/send?key={{vault:onurix_key}}&client={{vault:onurix_client_id}}&template-id={{template_id}}",
+              "raw": "https://www.onurix.com/api/v1/whatsapp/send?key={{vault:onurix_key}}&client={{vault:onurix_client_id}}&template-id={{template_id}}&phone-sender-id={{phone_sender_id}}",
               "protocol": "https",
               "host": [
                 "www",
@@ -407,17 +414,17 @@
                 {
                   "key": "key",
                   "value": "{{vault:onurix_key}}",
-                  "description": "El Id del cliente"
+                  "description": "Key de la cuenta Onurix"
                 },
                 {
                   "key": "client",
                   "value": "{{vault:onurix_client_id}}",
-                  "description": "Key de la cuenta onurix"
+                  "description": "El Id del cliente"
                 },
                 {
                   "key": "template-id",
                   "value": "{{template_id}}",
-                  "description": "Identificador de la plantilla suministrado por META, que se usara para crear el mensaje."
+                  "description": "Id de la plantilla generado por META, que se usará para crear el mensaje."
                 },
                 {
                   "key": "phone-sender-id",
@@ -446,9 +453,9 @@
             "auth": {
               "type": "noauth"
             },
-            "description": "Esta petición permite enviar imagenes a través de notificaciones de WhatsApp, mediante una **plantilla previamente aprobada en Meta**, utilizando la plataforma de **Onurix**.\n\nPuedes personalizar el contenido del mensaje a través de las secciones `header`, `body` y `button`, de acuerdo con las variables definidas en la plantilla. También puedes elegir si deseas enviar el mensaje a uno o varios números telefónicos o a un grupo previamente creado en Onurix (pero **no ambos al mismo tiempo**).\n\n#### 🔧 Parámetros importantes:\n\n- `phones`: Lista de números separados por coma. Deben incluir el indicativo del país si se requiere.\n    \n- `groups`: Identificador(es) de grupo(s) creado(s) en Onurix (alternativo a `phones`).\n    \n- `header`, `body`, `button`: Secciones que corresponden a las variables de la plantilla de WhatsApp en Meta.\n    \n- `clientId`:Identificador único del cliente que realiza la solicitud.\n    \n- `keyId`:Clave de acceso que valida la autenticidad de la solicitud.\n    \n- `template`: El nombre o ID de la plantilla que se utilizará para el mensaje.",
+            "description": "Esta petición permite enviar imagenes a través de notificaciones de WhatsApp, mediante una **plantilla previamente aprobada en Meta**, utilizando la plataforma de **Onurix**.\n\nPuedes personalizar el contenido del mensaje a través de las secciones `header`, `body` y `button`, de acuerdo con las variables definidas en la plantilla. También puedes elegir si deseas enviar el mensaje a uno o varios números telefónicos o a un grupo previamente creado en Onurix (pero **no ambos al mismo tiempo**).\n\n#### 🔧 Parámetros importantes:\n\n- `phones`: Lista de números separados por coma. Deben incluir el indicativo del país si se requiere.\n    \n- `groups`: Identificador(es) de grupo(s) creado(s) en Onurix (alternativo a `phones`).\n    \n- `header`, `body`, `button`: Secciones que corresponden a las variables de la plantilla de WhatsApp en Meta.\n    \n- `client`: Identificador único del cliente que realiza la solicitud.\n    \n- `key`: Clave de acceso que valida la autenticidad de la solicitud.\n    \n- `template-id`: Id de la plantilla generado por META.\n    \n- `phone-sender-id`: Identificador del número telefónico registrado en Meta que se utilizará para el envío.\n\nLas plantillas de categoría MARKETING son comerciales: los números inscritos en el Registro de Números Excluidos (RNE) que no aceptan aplicaciones de mensajería se rechazan con el error `1010`.",
             "url": {
-              "raw": "https://www.onurix.com/api/v1/whatsapp/send?key={{vault:onurix_key}}&client={{vault:onurix_client_id}}&template-id={{template_id}}",
+              "raw": "https://www.onurix.com/api/v1/whatsapp/send?key={{vault:onurix_key}}&client={{vault:onurix_client_id}}&template-id={{template_id}}&phone-sender-id={{phone_sender_id}}",
               "protocol": "https",
               "host": [
                 "www",
@@ -465,17 +472,17 @@
                 {
                   "key": "key",
                   "value": "{{vault:onurix_key}}",
-                  "description": "El Id del cliente"
+                  "description": "Key de la cuenta Onurix"
                 },
                 {
                   "key": "client",
                   "value": "{{vault:onurix_client_id}}",
-                  "description": "Key de la cuenta onurix"
+                  "description": "El Id del cliente"
                 },
                 {
                   "key": "template-id",
                   "value": "{{template_id}}",
-                  "description": "Nombre de la plantilla que se usara para crear el mensaje"
+                  "description": "Id de la plantilla generado por META, que se usará para crear el mensaje."
                 },
                 {
                   "key": "phone-sender-id",
@@ -487,7 +494,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    // ⚠️ IMPORTANTE: Solo puedes enviar el mensaje a teléfonos o a grupos, pero no a ambos al mismo tiempo.\r\n\r\n    // Lista de números de teléfono separados por coma.\r\n    // Los números deben estar en formato nacional o internacional (ej. 57 para Colombia).\r\n    \"phones\": \"573000000000\",\r\n\r\n    // Identificadores de uno o más grupos registrados en Onurix.\r\n    // Comentar si se utiliza \"phones\".\r\n    // \"groups\": \"10,25\",\r\n\r\n    // Sección HEADER de la plantilla de WhatsApp.\r\n    // Aquí se envía una imagen como parte del encabezado del mensaje.\r\n    \"header\": {\r\n        \"1\": {\r\n            \"type\": \"image\", // Tipo de variable: puede ser \"text\", \"image\", \"video\", \"document\", \"location\"\r\n            \"value\": {\r\n                \"link\": \"https://ejemplo.com/logo.jpg\", // URL pública de la imagen\r\n                // \"meta_media_id\": \"MEDIA_ID_OPTIONAL\" // Opcional: ID del recurso multimedia cargado en Meta\r\n            }\r\n        }\r\n    },\r\n\r\n    // Sección BODY de la plantilla.\r\n    // Aquí se insertan los textos personalizados del cuerpo del mensaje.\r\n    \"body\": {\r\n        \"1\": {\r\n            \"type\": \"text\",\r\n            \"value\": \"Nombre del destinatario\"\r\n        },\r\n        \"2\": {\r\n            \"type\": \"text\",\r\n            \"value\": \"Contenido personalizado o nombre de empresa\"\r\n        }\r\n    },\r\n\r\n    // Sección BUTTON de la plantilla.\r\n    // Definir aquí si la plantilla contiene botones interactivos.\r\n    \"button\": {\r\n        // \"1\": {\r\n        //     \"type\": \"text\",\r\n        //     \"value\": \"Texto del botón\"\r\n        // }\r\n    }\r\n}\r\n",
+              "raw": "{\r\n    // ⚠️ IMPORTANTE: Solo puedes enviar el mensaje a teléfonos o a grupos, pero no a ambos al mismo tiempo.\r\n\r\n    // Lista de números de teléfono separados por coma.\r\n    // Los números deben estar en formato nacional o internacional (ej. 57 para Colombia).\r\n    \"phones\": \"573000000000\",\r\n\r\n    // Identificadores de uno o más grupos registrados en Onurix.\r\n    // Comentar si se utiliza \"phones\".\r\n    // \"groups\": \"10,25\",\r\n\r\n    // Sección HEADER de la plantilla de WhatsApp.\r\n    // Aquí se envía una imagen como parte del encabezado del mensaje.\r\n    \"header\": {\r\n        \"1\": {\r\n            \"type\": \"image\", // Tipo de variable: puede ser \"text\", \"image\", \"video\", \"document\", \"location\"\r\n            \"value\": {\r\n                \"link\": \"https://ejemplo.com/logo.jpg\" // URL pública de la imagen\r\n                // \"meta_media_id\": \"MEDIA_ID_OPTIONAL\" // Opcional: ID del recurso multimedia cargado en Meta\r\n            }\r\n        }\r\n    },\r\n\r\n    // Sección BODY de la plantilla.\r\n    // Aquí se insertan los textos personalizados del cuerpo del mensaje.\r\n    \"body\": {\r\n        \"1\": {\r\n            \"type\": \"text\",\r\n            \"value\": \"Nombre del destinatario\"\r\n        },\r\n        \"2\": {\r\n            \"type\": \"text\",\r\n            \"value\": \"Contenido personalizado o nombre de empresa\"\r\n        }\r\n    },\r\n\r\n    // Sección BUTTON de la plantilla.\r\n    // Definir aquí si la plantilla contiene botones interactivos.\r\n    \"button\": {\r\n        // \"1\": {\r\n        //     \"type\": \"text\",\r\n        //     \"value\": \"Texto del botón\"\r\n        // }\r\n    }\r\n}\r\n",
               "options": {
                 "raw": {
                   "language": "json"
@@ -504,9 +511,9 @@
             "auth": {
               "type": "noauth"
             },
-            "description": "Esta petición permite enviar notificaciones con una ubicación a través de WhatsApp, mediante una **plantilla previamente aprobada en Meta**, utilizando la plataforma de **Onurix**.\n\nPuedes personalizar el contenido del mensaje a través de las secciones `header`, `body` y `button`, de acuerdo con las variables definidas en la plantilla. También puedes elegir si deseas enviar el mensaje a uno o varios números telefónicos o a un grupo previamente creado en Onurix (pero **no ambos al mismo tiempo**).\n\n#### 🔧 Parámetros importantes:\n\n- `phones`: Lista de números separados por coma. Deben incluir el indicativo del país si se requiere.\n    \n- `groups`: Identificador(es) de grupo(s) creado(s) en Onurix (alternativo a `phones`).\n    \n- `header`, `body`, `button`: Secciones que corresponden a las variables de la plantilla de WhatsApp en Meta.\n    \n- `clientId`:Identificador único del cliente que realiza la solicitud.\n    \n- `keyId`:Clave de acceso que valida la autenticidad de la solicitud.\n    \n- `template`: El nombre o ID de la plantilla que se utilizará para el mensaje.",
+            "description": "Esta petición permite enviar notificaciones con una ubicación a través de WhatsApp, mediante una **plantilla previamente aprobada en Meta**, utilizando la plataforma de **Onurix**.\n\nPuedes personalizar el contenido del mensaje a través de las secciones `header`, `body` y `button`, de acuerdo con las variables definidas en la plantilla. También puedes elegir si deseas enviar el mensaje a uno o varios números telefónicos o a un grupo previamente creado en Onurix (pero **no ambos al mismo tiempo**).\n\n#### 🔧 Parámetros importantes:\n\n- `phones`: Lista de números separados por coma. Deben incluir el indicativo del país si se requiere.\n    \n- `groups`: Identificador(es) de grupo(s) creado(s) en Onurix (alternativo a `phones`).\n    \n- `header`, `body`, `button`: Secciones que corresponden a las variables de la plantilla de WhatsApp en Meta.\n    \n- `client`: Identificador único del cliente que realiza la solicitud.\n    \n- `key`: Clave de acceso que valida la autenticidad de la solicitud.\n    \n- `template-id`: Id de la plantilla generado por META.\n    \n- `phone-sender-id`: Identificador del número telefónico registrado en Meta que se utilizará para el envío.\n\nLas plantillas de categoría MARKETING son comerciales: los números inscritos en el Registro de Números Excluidos (RNE) que no aceptan aplicaciones de mensajería se rechazan con el error `1010`.",
             "url": {
-              "raw": "https://www.onurix.com/api/v1/whatsapp/send?key={{vault:onurix_key}}&client={{vault:onurix_client_id}}&template-id={{template_id}}",
+              "raw": "https://www.onurix.com/api/v1/whatsapp/send?key={{vault:onurix_key}}&client={{vault:onurix_client_id}}&template-id={{template_id}}&phone-sender-id={{phone_sender_id}}",
               "protocol": "https",
               "host": [
                 "www",
@@ -523,17 +530,17 @@
                 {
                   "key": "key",
                   "value": "{{vault:onurix_key}}",
-                  "description": "El Id del cliente"
+                  "description": "Key de la cuenta Onurix"
                 },
                 {
                   "key": "client",
                   "value": "{{vault:onurix_client_id}}",
-                  "description": "Key de la cuenta onurix"
+                  "description": "El Id del cliente"
                 },
                 {
                   "key": "template-id",
                   "value": "{{template_id}}",
-                  "description": "Nombre de la plantilla que se usara para crear el mensaje"
+                  "description": "Id de la plantilla generado por META, que se usará para crear el mensaje."
                 },
                 {
                   "key": "phone-sender-id",
@@ -562,9 +569,9 @@
             "auth": {
               "type": "noauth"
             },
-            "description": "Esta petición permite enviar notificaciones de texto a través de WhatsApp, mediante una **plantilla previamente aprobada en Meta**, utilizando la plataforma de **Onurix**.\n\nPuedes personalizar el contenido del mensaje a través de las secciones `header`, `body` y `button`, de acuerdo con las variables definidas en la plantilla. También puedes elegir si deseas enviar el mensaje a uno o varios números telefónicos o a un grupo previamente creado en Onurix (pero **no ambos al mismo tiempo**).\n\n#### 🔧 Parámetros importantes:\n\n- `phones`: Lista de números separados por coma. Deben incluir el indicativo del país si se requiere.\n    \n- `groups`: Identificador(es) de grupo(s) creado(s) en Onurix (alternativo a `phones`).\n    \n- `header`, `body`, `button`: Secciones que corresponden a las variables de la plantilla de WhatsApp en Meta.\n    \n- `clientId`:Identificador único del cliente que realiza la solicitud.\n    \n- `keyId`:Clave de acceso que valida la autenticidad de la solicitud.\n    \n- `template`: El nombre o ID de la plantilla que se utilizará para el mensaje.",
+            "description": "Esta petición permite enviar notificaciones de texto a través de WhatsApp, mediante una **plantilla previamente aprobada en Meta**, utilizando la plataforma de **Onurix**.\n\nPuedes personalizar el contenido del mensaje a través de las secciones `header`, `body` y `button`, de acuerdo con las variables definidas en la plantilla. También puedes elegir si deseas enviar el mensaje a uno o varios números telefónicos o a un grupo previamente creado en Onurix (pero **no ambos al mismo tiempo**).\n\n#### 🔧 Parámetros importantes:\n\n- `phones`: Lista de números separados por coma. Deben incluir el indicativo del país si se requiere.\n    \n- `groups`: Identificador(es) de grupo(s) creado(s) en Onurix (alternativo a `phones`).\n    \n- `header`, `body`, `button`: Secciones que corresponden a las variables de la plantilla de WhatsApp en Meta.\n    \n- `client`: Identificador único del cliente que realiza la solicitud.\n    \n- `key`: Clave de acceso que valida la autenticidad de la solicitud.\n    \n- `template-id`: Id de la plantilla generado por META.\n    \n- `phone-sender-id`: Identificador del número telefónico registrado en Meta que se utilizará para el envío.\n\nLas plantillas de categoría MARKETING son comerciales: los números inscritos en el Registro de Números Excluidos (RNE) que no aceptan aplicaciones de mensajería se rechazan con el error `1010`.",
             "url": {
-              "raw": "https://www.onurix.com/api/v1/whatsapp/send?key={{vault:onurix_key}}&client={{vault:onurix_client_id}}&template-id={{template_id}}",
+              "raw": "https://www.onurix.com/api/v1/whatsapp/send?key={{vault:onurix_key}}&client={{vault:onurix_client_id}}&template-id={{template_id}}&phone-sender-id={{phone_sender_id}}",
               "protocol": "https",
               "host": [
                 "www",
@@ -581,17 +588,17 @@
                 {
                   "key": "key",
                   "value": "{{vault:onurix_key}}",
-                  "description": "El Id del cliente"
+                  "description": "Key de la cuenta Onurix"
                 },
                 {
                   "key": "client",
                   "value": "{{vault:onurix_client_id}}",
-                  "description": "Key de la cuenta onurix"
+                  "description": "El Id del cliente"
                 },
                 {
                   "key": "template-id",
                   "value": "{{template_id}}",
-                  "description": "Nombre de la plantilla que se usara para crear el mensaje"
+                  "description": "Id de la plantilla generado por META, que se usará para crear el mensaje."
                 },
                 {
                   "key": "phone-sender-id",
@@ -603,7 +610,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    // ⚠️ IMPORTANTE: Solo se puede enviar a teléfonos o a grupos, pero no a ambos al mismo tiempo.\r\n\r\n    // Lista de números de teléfono separados por coma.\r\n    // Deben estar en formato nacional o internacional con indicativo (ej. 57 para Colombia).\r\n    \"phones\": \"573203711034,3158398864\",\r\n\r\n    // Identificador de uno o más grupos registrados en Onurix (comentado si se usan \"phones\").\r\n    // \"groups\": \"1,5\",\r\n\r\n    // Sección HEADER de la plantilla de WhatsApp (Meta).\r\n    // Aquí se agregan las variables definidas como parte del header en la plantilla de Meta.\r\n    \"header\": {\r\n        // \"1\": {\r\n        //     \"type\": \"text\",\r\n        //     \"value\": \"Título del mensaje\"\r\n        // }\r\n    },\r\n\r\n    // Sección BODY de la plantilla.\r\n    // Las claves \"1\", \"2\", etc. hacen referencia al orden de los campos definidos en el cuerpo (body) de la plantilla.\r\n    \"body\": {\r\n        \"1\": {\r\n            \"type\": \"text\",                                     // Tipo de dato: text, image, video, etc.\r\n            \"value\": \"Este es un texto enviado desde Onurix\"    // Valor que se insertará en la primera variable del cuerpo\r\n        },\r\n        \"2\": {\r\n            \"type\": \"text\",\r\n            \"value\": \"Este es un texto enviado desde Onurix\" // Valor para la segunda variable del cuerpo\r\n        }\r\n    },\r\n\r\n    // Sección BUTTON de la plantilla.\r\n    // Aquí se definen las variables utilizadas en botones personalizados, si aplica.\r\n    \"button\": {\r\n        // \"1\": {\r\n        //     \"type\": \"text\",\r\n        //     \"value\": \"Sí, confirmar\"\r\n        // }\r\n    }\r\n}\r\n",
+              "raw": "{\r\n    // ⚠️ IMPORTANTE: Solo se puede enviar a teléfonos o a grupos, pero no a ambos al mismo tiempo.\r\n\r\n    // Lista de números de teléfono separados por coma.\r\n    // Deben estar en formato nacional o internacional con indicativo (ej. 57 para Colombia).\r\n    \"phones\": \"573001234567,573007654321\",\r\n\r\n    // Identificador de uno o más grupos registrados en Onurix (comentado si se usan \"phones\").\r\n    // \"groups\": \"1,5\",\r\n\r\n    // Sección HEADER de la plantilla de WhatsApp (Meta).\r\n    // Aquí se agregan las variables definidas como parte del header en la plantilla de Meta.\r\n    \"header\": {\r\n        // \"1\": {\r\n        //     \"type\": \"text\",\r\n        //     \"value\": \"Título del mensaje\"\r\n        // }\r\n    },\r\n\r\n    // Sección BODY de la plantilla.\r\n    // Las claves \"1\", \"2\", etc. hacen referencia al orden de los campos definidos en el cuerpo (body) de la plantilla.\r\n    \"body\": {\r\n        \"1\": {\r\n            \"type\": \"text\",                                     // Tipo de dato: text, image, video, etc.\r\n            \"value\": \"Este es un texto enviado desde Onurix\"    // Valor que se insertará en la primera variable del cuerpo\r\n        },\r\n        \"2\": {\r\n            \"type\": \"text\",\r\n            \"value\": \"Este es un texto enviado desde Onurix\" // Valor para la segunda variable del cuerpo\r\n        }\r\n    },\r\n\r\n    // Sección BUTTON de la plantilla.\r\n    // Aquí se definen las variables utilizadas en botones personalizados, si aplica.\r\n    \"button\": {\r\n        // \"1\": {\r\n        //     \"type\": \"text\",\r\n        //     \"value\": \"Sí, confirmar\"\r\n        // }\r\n    }\r\n}\r\n",
               "options": {
                 "raw": {
                   "language": "json"
@@ -620,9 +627,9 @@
             "auth": {
               "type": "noauth"
             },
-            "description": "Esta petición permite enviar videos a través de notificaciones de WhatsApp, mediante una **plantilla previamente aprobada en Meta**, utilizando la plataforma de **Onurix**.\n\nPuedes personalizar el contenido del mensaje a través de las secciones `header`, `body` y `button`, de acuerdo con las variables definidas en la plantilla. También puedes elegir si deseas enviar el mensaje a uno o varios números telefónicos o a un grupo previamente creado en Onurix (pero **no ambos al mismo tiempo**).\n\n#### 🔧 Parámetros importantes:\n\n- `phones`: Lista de números separados por coma. Deben incluir el indicativo del país si se requiere.\n    \n- `groups`: Identificador(es) de grupo(s) creado(s) en Onurix (alternativo a `phones`).\n    \n- `header`, `body`, `button`: Secciones que corresponden a las variables de la plantilla de WhatsApp en Meta.\n    \n- `clientId`:Identificador único del cliente que realiza la solicitud.\n    \n- `keyId`:Clave de acceso que valida la autenticidad de la solicitud.\n    \n- `template`: El nombre o ID de la plantilla que se utilizará para el mensaje.",
+            "description": "Esta petición permite enviar videos a través de notificaciones de WhatsApp, mediante una **plantilla previamente aprobada en Meta**, utilizando la plataforma de **Onurix**.\n\nPuedes personalizar el contenido del mensaje a través de las secciones `header`, `body` y `button`, de acuerdo con las variables definidas en la plantilla. También puedes elegir si deseas enviar el mensaje a uno o varios números telefónicos o a un grupo previamente creado en Onurix (pero **no ambos al mismo tiempo**).\n\n#### 🔧 Parámetros importantes:\n\n- `phones`: Lista de números separados por coma. Deben incluir el indicativo del país si se requiere.\n    \n- `groups`: Identificador(es) de grupo(s) creado(s) en Onurix (alternativo a `phones`).\n    \n- `header`, `body`, `button`: Secciones que corresponden a las variables de la plantilla de WhatsApp en Meta.\n    \n- `client`: Identificador único del cliente que realiza la solicitud.\n    \n- `key`: Clave de acceso que valida la autenticidad de la solicitud.\n    \n- `template-id`: Id de la plantilla generado por META.\n    \n- `phone-sender-id`: Identificador del número telefónico registrado en Meta que se utilizará para el envío.\n\nLas plantillas de categoría MARKETING son comerciales: los números inscritos en el Registro de Números Excluidos (RNE) que no aceptan aplicaciones de mensajería se rechazan con el error `1010`.",
             "url": {
-              "raw": "https://www.onurix.com/api/v1/whatsapp/send?key={{vault:onurix_key}}&client={{vault:onurix_client_id}}&template-id={{template_id}}",
+              "raw": "https://www.onurix.com/api/v1/whatsapp/send?key={{vault:onurix_key}}&client={{vault:onurix_client_id}}&template-id={{template_id}}&phone-sender-id={{phone_sender_id}}",
               "protocol": "https",
               "host": [
                 "www",
@@ -639,17 +646,17 @@
                 {
                   "key": "key",
                   "value": "{{vault:onurix_key}}",
-                  "description": "El Id del cliente"
+                  "description": "Key de la cuenta Onurix"
                 },
                 {
                   "key": "client",
                   "value": "{{vault:onurix_client_id}}",
-                  "description": "Key de la cuenta onurix"
+                  "description": "El Id del cliente"
                 },
                 {
                   "key": "template-id",
                   "value": "{{template_id}}",
-                  "description": "Nombre de la plantilla que se usara para crear el mensaje"
+                  "description": "Id de la plantilla generado por META, que se usará para crear el mensaje."
                 },
                 {
                   "key": "phone-sender-id",
@@ -678,9 +685,9 @@
             "auth": {
               "type": "noauth"
             },
-            "description": "",
+            "description": "Envía un **mensaje de texto libre** por WhatsApp, sin plantilla aprobada por Meta.\n\nSolo funciona con la conversación abierta: el destinatario debe haber escrito en las **últimas 24 horas**. Pasado ese plazo, use el envío con plantilla.\n\n- `phone`: un solo número por petición.\n- `phone-sender-id`: obligatorio. Identificador del número registrado en Meta que envía el mensaje.\n",
             "url": {
-              "raw": "https://www.onurix.com/api/v1/whatsapp/send/no-template?key={{vault:onurix_key}}&client={{vault:onurix_client_id}}",
+              "raw": "https://www.onurix.com/api/v1/whatsapp/send/no-template?key={{vault:onurix_key}}&client={{vault:onurix_client_id}}&phone-sender-id={{phone_sender_id}}",
               "protocol": "https",
               "host": [
                 "www",
@@ -698,12 +705,12 @@
                 {
                   "key": "key",
                   "value": "{{vault:onurix_key}}",
-                  "description": "El Id del cliente"
+                  "description": "Key de la cuenta Onurix"
                 },
                 {
                   "key": "client",
                   "value": "{{vault:onurix_client_id}}",
-                  "description": "Key de la cuenta onurix"
+                  "description": "El Id del cliente"
                 },
                 {
                   "key": "phone-sender-id",
@@ -715,12 +722,116 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"phone\": \"3203711034\",\r\n    \"message\": {\r\n        \"type\" : \"text\",\r\n        \"value\": \"Esto es un mensaje sin plantilla\"\r\n    }\r\n}",
+              "raw": "{\r\n    \"phone\": \"573001234567\",\r\n    \"message\": {\r\n        \"type\" : \"text\",\r\n        \"value\": \"Esto es un mensaje sin plantilla\"\r\n    }\r\n}",
               "options": {
                 "raw": {
                   "language": "json"
                 }
               }
+            }
+          }
+        },
+        {
+          "name": "Enviar Archivo Sin Plantilla",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Envía un **archivo** por WhatsApp (imagen, documento, video o audio), sin plantilla aprobada por Meta.\n\nSolo funciona con la conversación abierta: el destinatario debe haber escrito en las **últimas 24 horas**. Pasado ese plazo, use el envío con plantilla.\n\n- `phone`: un solo número por petición.\n- `phone-sender-id`: obligatorio. Identificador del número registrado en Meta que envía el mensaje.\n- `message.type`: `image`, `document`, `video` o `audio`.\n- `message.value`: objeto con los campos siguientes.\n  - `link`: URL HTTPS pública del archivo; o `meta_media_id`, el ID de un archivo ya subido a Meta. Uno de los dos, nunca ambos.\n  - `filename`: solo para `document`, donde es obligatorio.\n  - `caption`: opcional, hasta 1024 caracteres. No aplica a `audio`.\n",
+            "url": {
+              "raw": "https://www.onurix.com/api/v1/whatsapp/send/no-template?key={{vault:onurix_key}}&client={{vault:onurix_client_id}}&phone-sender-id={{phone_sender_id}}",
+              "protocol": "https",
+              "host": [
+                "www",
+                "onurix",
+                "com"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "whatsapp",
+                "send",
+                "no-template"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{vault:onurix_key}}",
+                  "description": "Key de la cuenta Onurix"
+                },
+                {
+                  "key": "client",
+                  "value": "{{vault:onurix_client_id}}",
+                  "description": "El Id del cliente"
+                },
+                {
+                  "key": "phone-sender-id",
+                  "value": "{{phone_sender_id}}",
+                  "description": "Identificador del número telefónico registrado en Meta que se utilizará para el envío del mensaje."
+                }
+              ],
+              "variable": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"phone\": \"573001234567\",\n    \"message\": {\n        \"type\": \"document\", // \"image\", \"document\", \"video\" o \"audio\"\n        \"value\": {\n            \"link\": \"https://ejemplo.com/factura.pdf\", // O \"meta_media_id\" con el ID de un archivo ya subido a Meta, nunca ambos\n            \"filename\": \"factura.pdf\", // Solo para \"document\", donde es obligatorio\n            \"caption\": \"Le compartimos su factura\" // Opcional. No aplica a \"audio\"\n        }\n    }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Enviar Código 2FA",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Envía un **código de verificación (2FA)** por WhatsApp. No requiere una plantilla propia.\n\nLos parámetros van en la URL. El código se valida después con **Verificar codigo 2FA**.\n",
+            "url": {
+              "raw": "https://www.onurix.com/api/v1/whatsapp/2fa/send?key={{vault:onurix_key}}&client={{vault:onurix_client_id}}&phone={{phone}}&app-name={{2fa-app-name}}",
+              "protocol": "https",
+              "host": [
+                "www",
+                "onurix",
+                "com"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "whatsapp",
+                "2fa",
+                "send"
+              ],
+              "query": [
+                {
+                  "key": "key",
+                  "value": "{{vault:onurix_key}}",
+                  "description": "Key de la cuenta Onurix"
+                },
+                {
+                  "key": "client",
+                  "value": "{{vault:onurix_client_id}}",
+                  "description": "El Id del cliente"
+                },
+                {
+                  "key": "phone",
+                  "value": "{{phone}}",
+                  "description": "Numero de telefono. Ej “573150123456”"
+                },
+                {
+                  "key": "app-name",
+                  "value": "{{2fa-app-name}}",
+                  "description": "Nombre de la app que va a ser usada para generar el codigo"
+                }
+              ],
+              "variable": []
             }
           }
         }
@@ -836,7 +947,7 @@
                   "value": "",
                   "disabled": true,
                   "type": "default",
-                  "description": "Optional: Nombre del contacto a bloquear, se puede usar este campo en remplazo de \"phone\""
+                  "description": "Optional: Nombre del contacto a bloquear"
                 },
                 {
                   "key": "channel",
@@ -872,7 +983,7 @@
             "auth": {
               "type": "noauth"
             },
-            "description": "Este endpoint permite **verificar un código de autenticación (2FA)** previamente enviado al usuario por **SMS o llamada**, garantizando la validez del intento de acceso o acción segura dentro de tu aplicación.\n\nEl servicio valida que el código ingresado por el usuario **coincida con el registrado en Onurix**, que esté **dentro de su tiempo de vigencia** y que **no haya sido utilizado previamente**.  \nEn caso de éxito, la respuesta confirmará la validación; si el código es incorrecto o ha expirado, se devolverá un error indicando la causa.\n\n\n---\n\n### 📘 Comportamiento general\n\n- Onurix valida el código recibido contra el registro original enviado por el servicio 2FA.  \n- Si el código es correcto y aún está vigente, devuelve una respuesta exitosa.  \n- Si el código es incorrecto, expirado o ya fue usado, el sistema responderá con un estado de error.  \n- Cada código solo puede verificarse una vez; cualquier intento posterior será rechazado.\n",
+            "description": "Este endpoint permite **verificar un código de autenticación (2FA)** previamente enviado al usuario por **SMS, llamada o WhatsApp**, garantizando la validez del intento de acceso o acción segura dentro de tu aplicación.\n\nEl servicio valida que el código ingresado por el usuario **coincida con el registrado en Onurix**, que esté **dentro de su tiempo de vigencia** y que **no haya sido utilizado previamente**.  \nEn caso de éxito, la respuesta confirmará la validación; si el código es incorrecto o ha expirado, se devolverá un error indicando la causa.\n\n\n---\n\n### 📘 Comportamiento general\n\n- Onurix valida el código recibido contra el registro original enviado por el servicio 2FA.  \n- Si el código es correcto y aún está vigente, devuelve una respuesta exitosa.  \n- Si el código es incorrecto, expirado o ya fue usado, el sistema responderá con un estado de error.  \n- Cada código solo puede verificarse una vez; cualquier intento posterior será rechazado.\n",
             "url": {
               "raw": "https://www.onurix.com/api/v1/2fa/verification-code",
               "protocol": "https",
@@ -926,7 +1037,7 @@
                   "value": "{{2fa-app-name}}",
                   "disabled": false,
                   "type": "default",
-                  "description": "Nombre de la app que va a ser usada para generar el codigo"
+                  "description": "Nombre de la app que fue usada para generar el codigo"
                 }
               ]
             }
@@ -940,9 +1051,9 @@
             "auth": {
               "type": "noauth"
             },
-            "description": "Este endpoint permite **consultar el estado actual de un mensaje o llamada** enviada a través de la plataforma **Onurix**, utilizando el identificador único (`id`) devuelto en la respuesta original del envío.  \n\nEs una herramienta fundamental para realizar **seguimiento en tiempo real del ciclo de entrega**, conocer si el mensaje fue entregado, leído o rechazado, y mantener sincronizado el estado en tus sistemas internos.\n\n---\n\n### 📘 Comportamiento general\n\n- Al realizar la consulta, Onurix devuelve el estado más reciente del mensaje o llamada.  \n- Los estados posibles incluyen:\n  - **Enviado:** el mensaje fue procesado correctamente y se encuentra en tránsito.  \n  - **Entregado:** el mensaje llegó al dispositivo del usuario o la llamada fue atendida.  \n  - **Leído:** el destinatario abrió o visualizó el mensaje (aplica para WhatsApp y SMS con confirmación).  \n  - **Rechazado:** la entrega falló (por ejemplo, número inactivo o error en la red).  \n- Si un mensaje es **rechazado**, los **créditos consumidos son devueltos automáticamente** a tu cuenta.  ",
+            "description": "Consulta el **estado de los mensajes de un envío**, página por página.\n\nLa búsqueda es por el **id del envío**: el primer `id` de la respuesta del envío, en la raíz. El `id` que está dentro de `data` es el del mensaje y no sirve aquí: la respuesta llega vacía.\n\n---\n\n### 📘 Paginación\n\n- Con `limit` o `page`, la respuesta trae los mensajes en `messages` y el valor para pedir la página siguiente en `next_page`.\n- Repita la consulta con `page` igual al último `next_page`, hasta que sea `null`. Una página puede llegar vacía y aun así tener `next_page`.\n- Sin `limit` ni `page`, la respuesta es un arreglo con solo el primer mensaje del envío.\n",
             "url": {
-              "raw": "https://www.onurix.com/api/v1/messages-state?client={{vault:onurix_client_id}}&key={{vault:onurix_key}}&id=MESSAGE_ID",
+              "raw": "https://www.onurix.com/api/v1/messages-state?client={{vault:onurix_client_id}}&key={{vault:onurix_key}}&id=ID_DEL_ENVIO&limit=50",
               "protocol": "https",
               "host": [
                 "www",
@@ -967,8 +1078,19 @@
                 },
                 {
                   "key": "id",
-                  "value": "MESSAGE_ID",
-                  "description": "Identificador único (UUID) del mensaje o llamada que deseas consultar. Este valor se obtiene en la respuesta del envío inicial."
+                  "value": "ID_DEL_ENVIO",
+                  "description": "Id del envío: el primer \"id\" de la respuesta del envío, fuera de \"data\". No use el \"id\" que está dentro de \"data\"."
+                },
+                {
+                  "key": "limit",
+                  "value": "50",
+                  "description": "Opcional: Mensajes por página, de 1 a 100."
+                },
+                {
+                  "key": "page",
+                  "value": "",
+                  "disabled": true,
+                  "description": "Opcional: el next_page de la respuesta anterior, sin modificarlo. No lo envíe en la primera consulta."
                 }
               ],
               "variable": []
@@ -1086,7 +1208,7 @@
             },
             "description": "Este endpoint permite **consultar el listado de grupos creados** dentro de tu cuenta Onurix.  \nEs útil para obtener una vista general de todos los grupos disponibles, así como para mostrar esta información en tus sistemas o interfaces de administración.\n\nCada grupo contiene su identificador único, nombre, entre otros datos.  \nLa información devuelta puede utilizarse para **asociar contactos, ejecutar envíos masivos** o realizar actualizaciones posteriores mediante otros endpoints.",
             "url": {
-              "raw": "https://www.onurix.com/api/v1/group/list?client={{vault:onurix_client_id}}&key={{vault:onurix_key}}",
+              "raw": "https://www.onurix.com/api/v1/group/list?client={{vault:onurix_client_id}}&key={{vault:onurix_key}}&page=1",
               "protocol": "https",
               "host": [
                 "www",
@@ -1113,7 +1235,7 @@
                 {
                   "key": "page",
                   "value": "1",
-                  "description": "Opciona: Número de página a retornar. Por defecto 1. Máximo 50 items por página."
+                  "description": "Opcional: Número de página a retornar. Por defecto 1. Máximo 50 items por página."
                 }
               ],
               "variable": []
@@ -1221,7 +1343,7 @@
             },
             "description": "Este endpoint permite **eliminar un grupo existente** dentro de tu cuenta Onurix, a partir de su identificador (`group_id`).  \nSe utiliza para mantener organizada tu base de datos de grupos, eliminando aquellos que ya no se utilizan en tus campañas o procesos de comunicación.\n\n⚠️ **Importante:** solo se pueden eliminar grupos que **no tengan contactos asociados**.  \nSi el grupo aún contiene contactos, el sistema devolverá un error y el proceso no se completará.  \nDeberás eliminar o desvincular primero los contactos del grupo antes de intentar su eliminación.",
             "url": {
-              "raw": "https://www.onurix.com/api/v1/group/update?client={{vault:onurix_client_id}}&key={{vault:onurix_key}}&id=123",
+              "raw": "https://www.onurix.com/api/v1/group/delete?client={{vault:onurix_client_id}}&key={{vault:onurix_key}}&id=123",
               "protocol": "https",
               "host": [
                 "www",
@@ -1232,7 +1354,7 @@
                 "api",
                 "v1",
                 "group",
-                "update"
+                "delete"
               ],
               "query": [
                 {
@@ -1511,7 +1633,7 @@
             },
             "description": "Este endpoint permite consultar todos los contactos que posee el cliente, organizados por los grupos a los que pertenecen dentro de tu  \ncuenta Onurix.  \nEs ideal para obtener una visión general de todos tus contactos y cómo están distribuidos en tus diferentes grupos, facilitando la gestión y  \nsegmentación.\n\n---\n\n### 📘 Comportamiento general\n\n- Devuelve una lista de todos los contactos del cliente, agrupados por el id de cada grupo al que pertenecen.\n    \n- La información incluye datos como el nombre, apellido, correo electrónico y número de teléfono de cada contacto.\n    \n- Si un grupo no contiene contactos, su entrada en la respuesta puede estar vacía o no aparecer.\n    \n- Los contactos que no pertenecen a ningún grupo no serán incluidos en esta respuesta.\n    \n- Este endpoint solo muestra contactos activos.\n    \n- La respuesta es paginada, permitiendo obtener los resultados en bloques de hasta 50 ítems por página.",
             "url": {
-              "raw": "https://www.onurix.com/api/v1/contacts/list?client={{vault:onurix_client_id}}&key={{vault:onurix_key}}",
+              "raw": "https://www.onurix.com/api/v1/contacts/list?client={{vault:onurix_client_id}}&key={{vault:onurix_key}}&page=1",
               "protocol": "https",
               "host": [
                 "www",
@@ -1538,7 +1660,7 @@
                 {
                   "key": "page",
                   "value": "1",
-                  "description": "Opciona: Número de página a retornar. Por defecto 1. Máximo 50 items por página."
+                  "description": "Opcional: Número de página a retornar. Por defecto 1. Máximo 50 items por página."
                 }
               ],
               "variable": []
@@ -1555,7 +1677,7 @@
             },
             "description": "Este endpoint permite **consultar todos los contactos asociados a un grupo específico** dentro de tu cuenta Onurix.  \nEs ideal para obtener el detalle de los miembros de un grupo antes de ejecutar un envío masivo o para verificar la estructura de tus listas segmentadas.\n\n---\n\n### 📘 Comportamiento general\n\n- Devuelve la lista completa de contactos pertenecientes al grupo indicado mediante su identificador (`group_id`).\n    \n- La información incluye datos como el nombre, apellido, correo electrónico y número de teléfono de cada contacto.\n    \n- Si el grupo no contiene contactos, se devuelve una lista vacía.\n    \n- Si el `group_id` no corresponde a un grupo válido o no existe, el sistema devolverá un error.\n    \n- Este endpoint solo muestra contactos **activos** dentro del grupo.",
             "url": {
-              "raw": "https://www.onurix.com/api/v1/group/{{groups}}/contacts/list?client={{vault:onurix_client_id}}&key={{vault:onurix_key}}",
+              "raw": "https://www.onurix.com/api/v1/group/{{groups}}/contacts/list?client={{vault:onurix_client_id}}&key={{vault:onurix_key}}&page=1",
               "protocol": "https",
               "host": [
                 "www",
@@ -1584,7 +1706,7 @@
                 {
                   "key": "page",
                   "value": "1",
-                  "description": "Opciona: Número de página a retornar. Por defecto 1. Máximo 50 items por página."
+                  "description": "Opcional: Número de página a retornar. Por defecto 1. Máximo 50 items por página."
                 }
               ],
               "variable": []
@@ -1843,7 +1965,7 @@
                   "value": "",
                   "disabled": true,
                   "type": "default",
-                  "description": "Opcional: Expiración de la Url en meses, por defecto es 0"
+                  "description": "Opcional: Expiración de las estadísticas en meses. Por defecto 0; un valor mayor solo se permite en URL premium"
                 }
               ]
             }
@@ -1901,14 +2023,14 @@
                 },
                 {
                   "key": "since",
-                  "value": "2015-12-27",
+                  "value": "2026-12-01",
                   "disabled": false,
                   "type": "default",
                   "description": "Fecha inicial año-mes-día"
                 },
                 {
                   "key": "until",
-                  "value": "2016-01-28",
+                  "value": "2026-12-31",
                   "disabled": false,
                   "type": "default",
                   "description": "Fecha hasta año-mes-día"

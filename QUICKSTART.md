@@ -9,44 +9,27 @@ Get started with the Onurix API Postman Collection in 5 minutes!
 3. Select the `Onurix-API.postman_collection.json` file
 4. Click **Import**
 
-## Step 2: Import the Environment (Optional)
+## Step 2: Configure Your Credentials
 
-1. Click **Import** again
-2. Select the `Onurix-API.postman_environment.json` file
-3. Click **Import**
+1. Open the **Vault** in Postman (bottom right)
+2. Add these secrets:
+   - `onurix_client_id`: Your Client ID from Onurix panel
+   - `onurix_key`: Your API Key from Onurix panel
 
-## Step 3: Configure Your Credentials
-
-### If you imported the environment:
-1. Click on **Environments** in the left sidebar
-2. Select **Onurix API Environment**
-3. Update these values:
-   - `client`: Your Client ID from Onurix panel
-   - `key`: Your API Key from Onurix panel
-4. Click **Save**
-5. Select the environment from the dropdown (top right)
-
-### If you didn't import the environment:
-1. Right-click on **Onurix API** collection
-2. Select **Edit**
-3. Go to **Variables** tab
-4. Update the `client` and `key` values
-5. Click **Save**
-
-## Step 4: Test Your First Request
+## Step 3: Test Your First Request
 
 Let's check your account balance:
 
 1. Expand the **Onurix API** collection
 2. Open the **General** folder
-3. Click on **Get Balance**
+3. Click on **Obtener Balance**
 4. Click **Send** button
 5. You should see your credit balance in the response!
 
-## Step 5: Send Your First SMS
+## Step 4: Send Your First SMS
 
-1. Open the **SMS** folder
-2. Click on **Send SMS**
+1. Open the **Envío de SMS** folder
+2. Click on **Enviar**
 3. In the request body, update:
    - `phone`: Your test phone number (e.g., `573001234567`)
    - `sms`: Your message text
@@ -78,13 +61,13 @@ Always use international format (country code + number, no + sign).
 ## Troubleshooting
 
 ### Issue: "Unauthorized" error
-**Solution**: Check that your `client` and `key` variables are correctly set with valid credentials.
+**Solution**: Check that `onurix_client_id` and `onurix_key` are in your Vault with valid credentials, and that your IP is authorized in **Seguridad API** (use **Obtener mi IP** to find it).
 
 ### Issue: "Invalid phone number" error
 **Solution**: Ensure phone numbers are in international format without the + sign (e.g., 573001234567).
 
-### Issue: Environment variables not working
-**Solution**: Make sure you've selected the environment from the dropdown in the top-right corner of Postman.
+### Issue: `{{vault:...}}` is not resolved
+**Solution**: Check that the Vault is unlocked and the secret names match exactly.
 
 ---
 
